@@ -8,15 +8,26 @@ CLI ที่ติดตั้ง 29 skills เข้า AI agents ได้ �
 
 ## ติดตั้ง oracle-skills-cli
 
+**macOS / Linux** — วิธีง่ายที่สุด:
+
 ```bash
-# วิธีง่ายที่สุด
 curl -fsSL https://raw.githubusercontent.com/Soul-Brews-Studio/oracle-skills-cli/main/install.sh | bash
 ```
 
-หรือผ่าน npm:
+script นี้จะสร้างคำสั่ง `oracle-skills` ไว้ที่ `~/.oracle-skills/bin` แล้วติดตั้ง standard profile ให้เลย
+
+**Windows (หรือถ้า script ข้างบนใช้ไม่ได้)** — รันตรงจาก GitHub ด้วย bunx ไม่ต้องติดตั้งตัว CLI:
+
 ```bash
-npm install -g oracle-skills
+bunx --bun "oracle-skills@github:Soul-Brews-Studio/oracle-skills-cli#v26.7.25" install -g -y -p standard +soul
 ```
+
+ใน Step นี้ ทุกที่ที่เขียนว่า `oracle-skills ...` ให้ใช้ `bunx --bun "oracle-skills@github:Soul-Brews-Studio/oracle-skills-cli#v26.7.25" ...` แทนได้เลย
+(ดูเวอร์ชันล่าสุด: `gh release list -R Soul-Brews-Studio/oracle-skills-cli`)
+
+> ⚠️ `npm install -g oracle-skills` **ใช้ไม่ได้** — แพ็กเกจนี้ไม่มีบน npm (จะได้ error 404)
+
+> 🔒 ถ้าเจอ `UNABLE_TO_GET_ISSUER_CERT_LOCALLY` แปลว่าเครือข่าย (มักเป็นเน็ตบริษัท) ตรวจ TLS อยู่ — อย่าปิด SSL check ให้ตั้ง `NODE_EXTRA_CA_CERTS` ชี้ไปที่ไฟล์ใบรับรองที่เครื่องเชื่อถือแทน (ดูวิธีใน Step 3 ของ `CLAUDE.md` ที่ root ของ repo นี้)
 
 ## เลือก Profile
 
